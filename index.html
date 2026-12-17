@@ -624,16 +624,64 @@ body{padding-left:var(--sbw)}
 <p>프로그래밍 경험이 없어도 1~3장과 각 장의 개념 부분은 읽을 수 있습니다. 개념 부분은 질의 코드 없이 설명하기 때문입니다. 실습은 SPARQL이라는 질의 언어로 적혀 있는데, 필요한 문법은 6장과 7장에서 처음부터 설명합니다. 6장 전까지의 실습은 문법을 몰라도 교재의 쿼리를 그대로 입력해 결과와 해석을 읽으면 충분합니다. SQL을 조금 안다면 훨씬 수월합니다.</p>
 
 <h3>책의 구성</h3>
-<div class="scroll"><table class="stack"><thead><tr><th>부</th><th>장</th><th>무엇을 배우나</th></tr></thead><tbody>
-<tr><td>1부. 온톨로지와 만나기</td><td>1~3장</td><td>온톨로지의 정의와 구성 요소, 철학에서 지식 그래프까지의 역사, 실제 기업과 기관의 사례</td></tr>
-<tr><td>2부. 데이터를 적고 묻기</td><td>4~7장</td><td>RDF 데이터 모델, Turtle 등 직렬화 형식, SPARQL 기초와 심화</td></tr>
-<tr><td>3부. 의미를 적기 시작하기: RDFS</td><td>8~11장</td><td>클래스와 개체, 클래스 계층과 첫 추론, 속성과 domain·range, 라벨과 SKOS</td></tr>
-<tr><td>4부. 논리와 OWL</td><td>12~17장</td><td>1차 논리와 기술 논리, OWL의 구조와 프로파일, 속성의 성질, 클래스 표현, 필요·충분조건, 열린 세계 가정</td></tr>
-<tr><td>5부. 추론, 규칙, 검증</td><td>18~20장</td><td>추론 엔진의 동작 원리, 규칙 언어(SWRL, SPARQL 규칙, ASP), SHACL 검증</td></tr>
-<tr><td>6부. 설계와 활용</td><td>21~26장</td><td>설계 방법론과 역량 질문, 모델링 패턴, Protégé, 관계형 DB와의 비교, LLM·RAG, 추천</td></tr>
-<tr><td>7부. 프로젝트</td><td>27장</td><td>실제 데이터로 온톨로지를 처음부터 끝까지 만드는 프로젝트 편 (향후 업데이트 예정)</td></tr>
-<tr><td>부록</td><td>A~C</td><td>용어집, 문법 요약표, 참고 자료</td></tr>
-</tbody></table></div>
+<p><b>시작하기</b></p>
+<ul>
+<li><a href="#setup">실습 환경 준비: Fuseki와 pet-data.ttl</a></li>
+</ul>
+<p><b>1부. 온톨로지와 만나기</b></p>
+<ul>
+<li><a href="#intro">1장. 온톨로지란 무엇인가</a></li>
+<li><a href="#history">2장. 온톨로지의 뿌리: 철학에서 지식 그래프까지</a></li>
+<li><a href="#cases">3장. 온톨로지를 잘 쓰는 기업과 사례</a></li>
+</ul>
+<p><b>2부. 데이터를 적고 묻기: RDF와 SPARQL</b></p>
+<ul>
+<li><a href="#rdf">4장. RDF 데이터 모델</a></li>
+<li><a href="#turtle">5장. Turtle과 여러 직렬화 형식</a></li>
+<li><a href="#sparql">6장. SPARQL 기초</a></li>
+<li><a href="#sparqladv">7장. SPARQL 심화</a></li>
+</ul>
+<p><b>3부. 의미를 적기 시작하기: RDFS</b></p>
+<ul>
+<li><a href="#class">8장. 클래스와 개체</a></li>
+<li><a href="#hier">9장. 클래스 계층과 첫 추론</a></li>
+<li><a href="#prop">10장. 속성: 관계와 값</a></li>
+<li><a href="#label">11장. 라벨, 주석, 다국어와 SKOS</a></li>
+</ul>
+<p><b>4부. 논리와 OWL</b></p>
+<ul>
+<li><a href="#logic">12장. 논리의 기초: 명제 논리, 1차 논리, 기술 논리</a></li>
+<li><a href="#owl">13장. OWL 개요: 언어 구조와 프로파일</a></li>
+<li><a href="#owlprop">14장. OWL 속성의 성질</a></li>
+<li><a href="#owlclass">15장. 클래스 표현: 교집합, 합집합, 여집합과 제약</a></li>
+<li><a href="#define">16장. 필요조건과 충분조건: 정의된 클래스와 서로소</a></li>
+<li><a href="#owa">17장. 열린 세계 가정과 개체의 동일성</a></li>
+</ul>
+<p><b>5부. 추론, 규칙, 검증</b></p>
+<ul>
+<li><a href="#reason">18장. 추론 엔진 들여다보기</a></li>
+<li><a href="#rules">19장. 규칙과 온톨로지: SWRL, SPARQL 규칙, ASP</a></li>
+<li><a href="#shacl">20장. SHACL로 데이터 검증</a></li>
+</ul>
+<p><b>6부. 설계와 활용</b></p>
+<ul>
+<li><a href="#design">21장. 온톨로지 설계 방법론</a></li>
+<li><a href="#patterns">22장. 모델링 패턴과 흔한 실수</a></li>
+<li><a href="#protege">23장. Protégé로 온톨로지 만들기</a></li>
+<li><a href="#rdbms">24장. 온톨로지와 관계형 데이터베이스</a></li>
+<li><a href="#rag">25장. LLM과 온톨로지: RAG와 GraphRAG</a></li>
+<li><a href="#recommend">26장. 온톨로지 기반 추천</a></li>
+</ul>
+<p><b>7부. 프로젝트</b></p>
+<ul>
+<li><a href="#project">27장. 프로젝트 편 (향후 업데이트 예정)</a></li>
+</ul>
+<p><b>부록</b></p>
+<ul>
+<li><a href="#glossary">부록 A. 용어집</a></li>
+<li><a href="#cheatsheet">부록 B. 문법 요약표</a></li>
+<li><a href="#refs">부록 C. 참고 자료</a></li>
+</ul>
 
 <h3>읽는 순서</h3>
 <p>장은 앞의 개념을 바탕으로 다음 개념을 쌓도록 배열했습니다. 처음이라면 순서대로 읽기를 권합니다. 목적에 따라 아래처럼 골라 읽어도 됩니다.</p>
